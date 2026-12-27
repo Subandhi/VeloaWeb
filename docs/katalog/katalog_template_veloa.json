@@ -1,0 +1,3394 @@
+{
+  "schema_version": "1.0",
+  "catalog_id": "veloa-journey-training-templates",
+  "language": "id-ID",
+  "scope": "VLO-004 Veloa Journey",
+  "evaluation_date": "2026-12-25",
+  "policy_document": "docs/keputusan/Aturan_PO_Veloa_Journey.md",
+  "review_document": "docs/katalog/Matriks_Kesesuaian_PO_SRS_Template_Veloa.md",
+  "research_document": "docs/katalog/Laporan_Riset_Template_Latihan_Veloa.md",
+  "catalog_document": "docs/katalog/Katalog_Template_Latihan_Veloa_Journey.md",
+  "simulation_document": "docs/katalog/Matriks_Kesesuaian_PO_SRS_Template_Veloa.md",
+  "operational_status": {
+    "active_template_codes": [],
+    "plans_may_be_generated": false,
+    "reason": "Tidak ada template ACTIVE; durasi sesi lomba belum lengkap, validasi profesional dan persetujuan template belum ada."
+  },
+  "source_hierarchy": [
+    "Aturan PO final yang disampaikan langsung pada tugas VLO-004.",
+    "SRS VLO-004 dan kesesuaian skema database aktual.",
+    "Bukti ilmiah primer untuk prinsip dan risiko.",
+    "Program praktis RunCulture sebagai sumber struktur jadwal; bukan uji klinis."
+  ],
+  "normalization": {
+    "steps": [
+      "Unicode NFKC",
+      "trim",
+      "rapatkan spasi menjadi satu",
+      "lowercase"
+    ],
+    "no_typo_correction": true,
+    "no_unit_conversion": true,
+    "no_semantic_guess": true
+  },
+  "status_legend": {
+    "DRAFT": "Konten belum lengkap atau belum disetujui; tidak boleh diaktifkan.",
+    "REVIEWED": "Sudah direview sesuai peran, tetapi belum disetujui untuk aktif.",
+    "APPROVED": "Disetujui sesuai tata kelola; belum tentu aktif.",
+    "ACTIVE": "Disetujui dan boleh dipakai; semua blocker wajib selesai."
+  },
+  "intensity_codebook": {
+    "Mudah": "Dapat berbicara dalam kalimat penuh; usaha percakapan; dipakai juga untuk lari panjang.",
+    "Mudah + strides": "Terutama mudah, diakhiri beberapa akselerasi pendek yang rileks sekitar 100 m; bukan sprint.",
+    "Ambang": "Nyaman tetapi berat; masih dapat berbicara dalam kalimat pendek; usaha serupa pada tiap repetisi.",
+    "Fartlek cepat": "Lari mudah yang diselingi repetisi singkat brisk yang kuat tetapi terkendali, bukan sprint.",
+    "Mudah + akhir lebih cepat": "Lari panjang terutama mudah dengan blok akhir lebih cepat setingkat pace maraton contoh; sedikit lebih cepat daripada mudah.",
+    "Mudah + pickup": "Lari mudah dengan pickup singkat terkendali dan pemulihan mudah; bukan sprint.",
+    "Uji/lomba": "Sesi uji kemampuan atau perlombaan; usaha dikendalikan; tidak diturunkan dari target_waktu."
+  },
+  "date_model": {
+    "anchor": "tanggal_perlombaan",
+    "agent_timezone_note": "Tanggal adalah tanggal kalender tanpa konversi zona waktu.",
+    "session_date_formula": "tanggal_perlombaan + day_offset",
+    "earliest_session_must_not_precede_evaluation_date": "2026-12-25",
+    "no_compression_or_week_deletion": true,
+    "tanggal_mulai": "tanggal sesi paling awal",
+    "tanggal_selesai": "tanggal_perlombaan",
+    "source_weekdays_are_examples": true
+  },
+  "persistence_contract": {
+    "rencana_latihan": {
+      "target_id": "target_id pengguna yang memiliki target",
+      "asesmen_id": "asesmen_id pengguna yang sesuai",
+      "tanggal_mulai": "tanggal sesi paling awal",
+      "tanggal_selesai": "tanggal_perlombaan"
+    },
+    "sesi_latihan": {
+      "rencana_id": "id_rencana hasil insert rencana_latihan",
+      "fase": "phase pada weeks",
+      "minggu_ke": "week",
+      "tanggal_sesi": "tanggal_perlombaan + day_offset",
+      "waktu_sesi": null,
+      "tujuan_sesi": "objective (maksimum 255 karakter)",
+      "durasi_menit": "duration_minutes; NULL pada sesi lomba belum dapat dipersistensi karena kolom NOT NULL",
+      "intensitas": "intensity; semua label <= 30 karakter",
+      "tips_latihan": "instructions.tips",
+      "instruksi_pemanasan": "instructions.pemanasan; NULL jika tidak tersedia",
+      "instruksi_latihan_inti": "instructions.latihan_inti; wajib terisi",
+      "instruksi_pendinginan": "instructions.pendinginan; NULL jika tidak tersedia",
+      "status_sesi": "terencana (default aplikasi)"
+    },
+    "forbidden_changes": [
+      "tidak menambah kolom/tabel",
+      "tidak mengganti status_sesi",
+      "tidak membuat rencana/sesi nyata dalam tugas dokumentasi"
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "type": "narrative_review_ilmiah",
+      "citation": "Boullosa D, Esteve-Lanao J, Casado A, Peyre-Tartaruga LA, Gomes da Rosa R, Del Coso J. Factors Affecting Training and Physical Performance in Recreational Endurance Runners. Sports. 2020;8(3):35.",
+      "year": 2020,
+      "doi": "10.3390/sports8030035",
+      "url": "https://www.mdpi.com/2075-4663/8/3/35",
+      "accessed": "2026-12-25",
+      "access_status": "teks_lengkap_berhasil_difetch"
+    },
+    {
+      "id": "S2",
+      "type": "studi_eksperimental_ilmiah",
+      "citation": "Festa L, Tarperi C, Skroce K, La Torre A, Schena F. Effects of Different Training Intensity Distribution in Recreational Runners. Front Sports Act Living. 2020;1:70.",
+      "year": 2020,
+      "doi": "10.3389/fspor.2019.00070",
+      "url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2019.00070/full",
+      "accessed": "2026-12-25",
+      "access_status": "teks_lengkap_dan_abstrak_berhasil_difetch"
+    },
+    {
+      "id": "S3",
+      "type": "tinjauan_sistematis_ilmiah",
+      "citation": "Fredette A, Roy JS, Perreault K, Dupuis F, Napier C, Esculier JF. The Association Between Running Injuries and Training Parameters: A Systematic Review. J Athl Train. 2022;57(7):650-671.",
+      "year": 2022,
+      "doi": "10.4085/1062-6050-0195.21",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9528699/",
+      "accessed": "2026-12-25",
+      "access_status": "teks_lengkap_berhasil_difetch"
+    },
+    {
+      "id": "S4",
+      "type": "tinjauan_ilmiah",
+      "citation": "Haddad M, Stylianides G, Djaoui L, Dellal A, Chamari K. Session-RPE Method for Training Load Monitoring: Validity, Ecological Usefulness, and Influencing Factors. Front Neurosci. 2017;11:612.",
+      "year": 2017,
+      "doi": "10.3389/fnins.2017.00612",
+      "url": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2017.00612/full",
+      "accessed": "2026-12-25",
+      "access_status": "teks_lengkap_berhasil_difetch"
+    },
+    {
+      "id": "S5",
+      "type": "studi_eksperimental_ilmiah",
+      "citation": "Nuuttila OP, Nummela A, Korhonen E, Häkkinen K, Kyröläinen H. Individualized Endurance Training Based on Recovery and Training Status in Recreational Runners. Med Sci Sports Exerc. 2022;54(10):1690-1701.",
+      "year": 2022,
+      "doi": "10.1249/MSS.0000000000002968",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9473708/",
+      "accessed": "2026-12-25",
+      "access_status": "teks_lengkap_dan_abstrak_berhasil_difetch"
+    },
+    {
+      "id": "S6",
+      "type": "tinjauan_ilmiah",
+      "citation": "Bok D, Rakovac M, Foster C. An Examination and Critique of Subjective Methods to Determine Exercise Intensity: The Talk Test, Feeling Scale, and Rating of Perceived Exertion. Sports Med. 2022;52(9):2085-2109.",
+      "year": 2022,
+      "doi": "10.1007/s40279-022-01690-3",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35507232/",
+      "accessed": "2026-12-25",
+      "access_status": "metadata_dan_abstrak_saja; Springer 503 dan PubMed cookie wall"
+    },
+    {
+      "id": "S7",
+      "type": "program_praktis_daring_bukan_uji_klinis",
+      "citation": "RunCulture. 10K Training Plan: 8 or 12 Weeks, 3 or 2 Days a Week. Diperbarui 7 November 2026.",
+      "year": 2026,
+      "doi": null,
+      "url": "https://runculture.com/plan/10k/",
+      "accessed": "2026-12-25",
+      "access_status": "halaman_dan_jadwal_lengkap_berhasil_difetch"
+    },
+    {
+      "id": "S8",
+      "type": "program_praktis_daring_bukan_uji_klinis",
+      "citation": "RunCulture. Half Marathon Training Plan: 12 Weeks, 3 Days a Week (Free). Diperbarui 3 November 2026.",
+      "year": 2026,
+      "doi": null,
+      "url": "https://runculture.com/plan/half-marathon/",
+      "accessed": "2026-12-25",
+      "access_status": "halaman_dan_jadwal_lengkap_berhasil_difetch"
+    },
+    {
+      "id": "S9",
+      "type": "program_praktis_daring_pembanding",
+      "citation": "Hal Higdon. Novice 10K Training Program.",
+      "year": null,
+      "doi": null,
+      "url": "https://www.halhigdon.com/training-programs/10k-training/novice-10k/",
+      "accessed": "2026-12-25",
+      "access_status": "halaman_berhasil_difetch; bukan_sumber_jadwal_kanonik"
+    },
+    {
+      "id": "S10",
+      "type": "program_praktis_daring_pembanding",
+      "citation": "Hal Higdon. Novice 1 Half Marathon Training Program.",
+      "year": null,
+      "doi": null,
+      "url": "https://www.halhigdon.com/training-programs/half-marathon-training/novice-1-half-marathon/",
+      "accessed": "2026-12-25",
+      "access_status": "halaman_berhasil_difetch; bukan_sumber_jadwal_kanonik"
+    }
+  ],
+  "templates": [
+    {
+      "code": "RUN-10K-8W-3D",
+      "name": "Persiapan 10K - 8 minggu, 3 hari",
+      "sport": "lari",
+      "target_distance_km": 10.0,
+      "duration_weeks": 8,
+      "sessions_per_week": 3,
+      "required_available_days": 3,
+      "max_known_duration_minutes": 65,
+      "eligibility": {
+        "rule_set": "veloa-eligibility-v1",
+        "sport_exact": "lari",
+        "target_distance_km_exact": 10.0,
+        "target_distance_requires_explicit_source_value": true,
+        "experience": {
+          "pattern": "^([1-9][0-9]*)\\s*(bulan|tahun)$",
+          "accepted_units": [
+            "bulan",
+            "tahun"
+          ],
+          "reject_without_correction": [
+            "6 bula",
+            "3 bln",
+            "0 bulan"
+          ]
+        },
+        "availability": {
+          "pattern": "^([1-7])\\s*hari\\s+per\\s?minggu\\s+([1-9][0-9]*)\\s+menit$",
+          "min_days_available_per_week": 3,
+          "min_minutes_per_available_session": 65,
+          "minutes_interpretation": "kapasitas per sesi yang tersedia; belum dikonfirmasi PO sebagai batas mingguan"
+        },
+        "history": {
+          "pattern": "^lari\\s+mudah\\s+rutin\\s+([1-7])\\s+kali\\s+seminggu;\\s+total\\s+([1-9][0-9]*)\\s+km\\s+per\\s+minggu;\\s+total\\s+([1-9][0-9]*)\\s+menit\\s+per\\s+minggu;\\s+sesi\\s+terpanjang\\s+([0-9]+(?:\\.[0-9]+)?)\\s+km\\s+dalam\\s+([1-9][0-9]*)\\s+menit$",
+          "requires_explicit_easy": true,
+          "min_frequency_per_week": 2,
+          "min_longest_run_km": 5.0,
+          "min_longest_run_minutes": 35,
+          "weekly_distance_range_km": null,
+          "weekly_minutes_range": null,
+          "no_inference_or_typo_correction": true
+        },
+        "date": {
+          "first_session_offset_days": -53,
+          "minimum_days_from_evaluation_date_to_race": 53,
+          "evaluation_date": "2026-12-25",
+          "rule": "tanggal_sesi = tanggal_perlombaan + day_offset; tolak jika tanggal sesi pertama sudah lewat pada tanggal evaluasi; jangan memadatkan jadwal"
+        },
+        "race_duration": {
+          "status": "belum_dapat_ditetapkan",
+          "blocking": true
+        }
+      },
+      "phases": [
+        {
+          "name": "Dasar",
+          "start_week": 1,
+          "end_week": 3,
+          "purpose": "Membangun rutinitas dan usaha mudah secara bertahap.",
+          "label_basis": "adaptasi_internal_katalog_bukan_nama_fase_sumber"
+        },
+        {
+          "name": "Pengembangan",
+          "start_week": 4,
+          "end_week": 6,
+          "purpose": "Menambah durasi/volume dan, bila ada di sumber, latihan terkendali.",
+          "label_basis": "adaptasi_internal_katalog_bukan_nama_fase_sumber"
+        },
+        {
+          "name": "Taper",
+          "start_week": 7,
+          "end_week": 8,
+          "purpose": "Mengurangi volume menjelang sesi uji atau lomba.",
+          "label_basis": "adaptasi_internal_katalog_bukan_nama_fase_sumber"
+        }
+      ],
+      "weeks": [
+        {
+          "week": 1,
+          "phase": "Dasar",
+          "is_lighter_week": false,
+          "notes": "Awal build-up; usaha mudah.",
+          "session_ids": [
+            "RUN-10K-8W-3D-W01-D1",
+            "RUN-10K-8W-3D-W01-D2",
+            "RUN-10K-8W-3D-W01-D3"
+          ]
+        },
+        {
+          "week": 2,
+          "phase": "Dasar",
+          "is_lighter_week": false,
+          "notes": "Penambahan durasi bertahap.",
+          "session_ids": [
+            "RUN-10K-8W-3D-W02-D1",
+            "RUN-10K-8W-3D-W02-D2",
+            "RUN-10K-8W-3D-W02-D3"
+          ]
+        },
+        {
+          "week": 3,
+          "phase": "Dasar",
+          "is_lighter_week": false,
+          "notes": "Akhir fase Dasar.",
+          "session_ids": [
+            "RUN-10K-8W-3D-W03-D1",
+            "RUN-10K-8W-3D-W03-D2",
+            "RUN-10K-8W-3D-W03-D3"
+          ]
+        },
+        {
+          "week": 4,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Strides dimulai pada hari Kamis.",
+          "session_ids": [
+            "RUN-10K-8W-3D-W04-D1",
+            "RUN-10K-8W-3D-W04-D2",
+            "RUN-10K-8W-3D-W04-D3"
+          ]
+        },
+        {
+          "week": 5,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Lanjut build-up dengan strides.",
+          "session_ids": [
+            "RUN-10K-8W-3D-W05-D1",
+            "RUN-10K-8W-3D-W05-D2",
+            "RUN-10K-8W-3D-W05-D3"
+          ]
+        },
+        {
+          "week": 6,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Pekan volume tertinggi; lari panjang terpanjang 9 km.",
+          "session_ids": [
+            "RUN-10K-8W-3D-W06-D1",
+            "RUN-10K-8W-3D-W06-D2",
+            "RUN-10K-8W-3D-W06-D3"
+          ]
+        },
+        {
+          "week": 7,
+          "phase": "Taper",
+          "is_lighter_week": false,
+          "notes": "Volume dikurangi; masih ada strides.",
+          "session_ids": [
+            "RUN-10K-8W-3D-W07-D1",
+            "RUN-10K-8W-3D-W07-D2",
+            "RUN-10K-8W-3D-W07-D3"
+          ]
+        },
+        {
+          "week": 8,
+          "phase": "Taper",
+          "is_lighter_week": false,
+          "notes": "Pekan uji/lomba; tersedia shakeout Jumat.",
+          "session_ids": [
+            "RUN-10K-8W-3D-W08-D1",
+            "RUN-10K-8W-3D-W08-D2",
+            "RUN-10K-8W-3D-W08-D3"
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "id": "RUN-10K-8W-3D-W01-D1",
+          "week": 1,
+          "day": "Selasa",
+          "day_offset": -53,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 20 menit",
+          "duration_minutes": 20,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 2.7,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 20 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 2.7 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W01-D2",
+          "week": 1,
+          "day": "Kamis",
+          "day_offset": -51,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 20 menit",
+          "duration_minutes": 20,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 2.7,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 20 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 2.7 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W01-D3",
+          "week": 1,
+          "day": "Sabtu",
+          "day_offset": -49,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 42 menit",
+          "duration_minutes": 42,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 5.6,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 42 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 5.6 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W02-D1",
+          "week": 2,
+          "day": "Selasa",
+          "day_offset": -46,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 23 menit",
+          "duration_minutes": 23,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 3.1,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 23 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 3.1 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W02-D2",
+          "week": 2,
+          "day": "Kamis",
+          "day_offset": -44,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 23 menit",
+          "duration_minutes": 23,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 3.1,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 23 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 3.1 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W02-D3",
+          "week": 2,
+          "day": "Sabtu",
+          "day_offset": -42,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 48 menit",
+          "duration_minutes": 48,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 6.4,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 48 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 6.4 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W03-D1",
+          "week": 3,
+          "day": "Selasa",
+          "day_offset": -39,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 26 menit",
+          "duration_minutes": 26,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 3.4,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 26 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 3.4 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W03-D2",
+          "week": 3,
+          "day": "Kamis",
+          "day_offset": -37,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 26 menit",
+          "duration_minutes": 26,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 3.4,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 26 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 3.4 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W03-D3",
+          "week": 3,
+          "day": "Sabtu",
+          "day_offset": -35,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 53 menit",
+          "duration_minutes": 53,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 7.1,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 53 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 7.1 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W04-D1",
+          "week": 4,
+          "day": "Selasa",
+          "day_offset": -32,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 28 menit",
+          "duration_minutes": 28,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 3.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 28 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 3.8 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W04-D2",
+          "week": 4,
+          "day": "Kamis",
+          "day_offset": -30,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 29 menit dengan strides",
+          "duration_minutes": 29,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 3.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 29 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 3.8 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W04-D3",
+          "week": 4,
+          "day": "Sabtu",
+          "day_offset": -28,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 59 menit",
+          "duration_minutes": 59,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 7.9,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 59 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 7.9 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W05-D1",
+          "week": 5,
+          "day": "Selasa",
+          "day_offset": -25,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 30 menit",
+          "duration_minutes": 30,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 4.2,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 30 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 4.2 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W05-D2",
+          "week": 5,
+          "day": "Kamis",
+          "day_offset": -23,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 31 menit dengan strides",
+          "duration_minutes": 31,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 4.2,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 31 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 4.2 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W05-D3",
+          "week": 5,
+          "day": "Sabtu",
+          "day_offset": -21,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 63 menit",
+          "duration_minutes": 63,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 8.7,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 63 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 8.7 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W06-D1",
+          "week": 6,
+          "day": "Selasa",
+          "day_offset": -18,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 35 menit",
+          "duration_minutes": 35,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 4.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 35 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 4.8 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W06-D2",
+          "week": 6,
+          "day": "Kamis",
+          "day_offset": -16,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 36 menit dengan strides",
+          "duration_minutes": 36,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 4.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 36 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 4.8 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W06-D3",
+          "week": 6,
+          "day": "Sabtu",
+          "day_offset": -14,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 65 menit",
+          "duration_minutes": 65,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 9.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 65 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 9.0 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W07-D1",
+          "week": 7,
+          "day": "Selasa",
+          "day_offset": -11,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 32 menit",
+          "duration_minutes": 32,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 4.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 32 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 4.5 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W07-D2",
+          "week": 7,
+          "day": "Kamis",
+          "day_offset": -9,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 32 menit dengan strides",
+          "duration_minutes": 32,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 4.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 32 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 4.5 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W07-D3",
+          "week": 7,
+          "day": "Sabtu",
+          "day_offset": -7,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 45 menit",
+          "duration_minutes": 45,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 6.3,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 45 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 6.3 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W08-D1",
+          "week": 8,
+          "day": "Selasa",
+          "day_offset": -4,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 38 menit",
+          "duration_minutes": 38,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 5.3,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 38 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 5.3 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W08-D2",
+          "week": 8,
+          "day": "Jumat",
+          "day_offset": -1,
+          "blueprint_code": "SH",
+          "objective": "Shakeout mudah sebelum lomba",
+          "duration_minutes": 20,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 3.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Shakeout: lari sangat mudah selama 20 menit dan akhiri dengan beberapa strides pendek sekitar 100 m yang rileks. Contoh volume sumber 3.0 km.",
+            "pendinginan": null,
+            "tips": "Jangan menjadikan shakeout sebagai uji kebugaran atau menambah sesi berat."
+          }
+        },
+        {
+          "id": "RUN-10K-8W-3D-W08-D3",
+          "week": 8,
+          "day": "Sabtu",
+          "day_offset": 0,
+          "blueprint_code": "UJI",
+          "objective": "Sesi uji atau lomba",
+          "duration_minutes": null,
+          "duration_status": "tidak_tersedia_di_sumber",
+          "intensity": "Uji/lomba",
+          "source_example_distance_km": 10.0,
+          "is_race": true,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Selesaikan 10K secara terus-menerus sebagai sesi uji atau lomba, sesuai kemampuan dan kondisi hari itu. Durasi sesi belum dapat ditetapkan.",
+            "pendinginan": null,
+            "tips": "Gunakan usaha terkendali yang dikenal dari latihan. Jangan memakai target_waktu untuk menghitung pace atau zona; rencana ini tidak menjamin waktu atau kesiapan lomba."
+          },
+          "duration_blocker": "Durasi sesi lomba tidak tersedia di sumber; kolom sesi_latihan.durasi_menit NOT NULL sehingga sesi belum dapat dipersistensi."
+        }
+      ],
+      "references": [
+        {
+          "source_id": "S7",
+          "role": "struktur_jadwal_dan_prasyarat_sumber"
+        },
+        {
+          "source_id": "S1",
+          "role": "konteks_periodisasi_dan_beban"
+        },
+        {
+          "source_id": "S3",
+          "role": "batas_bukti_paramater_dan_cedera"
+        },
+        {
+          "source_id": "S4",
+          "role": "pemantauan_beban_persepsi"
+        }
+      ],
+      "review_status": "DRAFT",
+      "review": {
+        "professional_validation": "belum_ada",
+        "po_template_approval": "belum_ada",
+        "activation_ready": false,
+        "activation_blockers": [
+          "Durasi sesi lomba belum dapat ditetapkan; kolom durasi_menit NOT NULL.",
+          "Angka durasi sesi berasal dari waktu pelari contoh dan penggunaan durasi tetap adalah adaptasi internal yang belum disetujui.",
+          "Status konten baru DRAFT; belum ada review profesional dan persetujuan template oleh PO."
+        ]
+      },
+      "notes": [
+        "Tanggal sumber: Selasa, Kamis, Sabtu. Hari adalah contoh sumber; tanggal aktual dihitung dari offset hari terhadap tanggal perlombaan.",
+        "Semua lari mudah; strides hanya pada Kamis mulai minggu 4.",
+        "Sumber menyebut shakeout dapat dimatikan; katalog ini memasukkannya sebagai sesi wajib sampai PO menetapkan representasi opsional.",
+        "Durasi lomba tidak tersedia di sumber."
+      ]
+    },
+    {
+      "code": "RUN-10K-12W-2D",
+      "name": "Persiapan 10K - 12 minggu, 2 hari",
+      "sport": "lari",
+      "target_distance_km": 10.0,
+      "duration_weeks": 12,
+      "sessions_per_week": 2,
+      "required_available_days": 2,
+      "max_known_duration_minutes": 65,
+      "eligibility": {
+        "rule_set": "veloa-eligibility-v1",
+        "sport_exact": "lari",
+        "target_distance_km_exact": 10.0,
+        "target_distance_requires_explicit_source_value": true,
+        "experience": {
+          "pattern": "^([1-9][0-9]*)\\s*(bulan|tahun)$",
+          "accepted_units": [
+            "bulan",
+            "tahun"
+          ],
+          "reject_without_correction": [
+            "6 bula",
+            "3 bln",
+            "0 bulan"
+          ]
+        },
+        "availability": {
+          "pattern": "^([1-7])\\s*hari\\s+per\\s?minggu\\s+([1-9][0-9]*)\\s+menit$",
+          "min_days_available_per_week": 2,
+          "min_minutes_per_available_session": 65,
+          "minutes_interpretation": "kapasitas per sesi yang tersedia; belum dikonfirmasi PO sebagai batas mingguan"
+        },
+        "history": {
+          "pattern": "^lari\\s+mudah\\s+rutin\\s+([1-7])\\s+kali\\s+seminggu;\\s+total\\s+([1-9][0-9]*)\\s+km\\s+per\\s+minggu;\\s+total\\s+([1-9][0-9]*)\\s+menit\\s+per\\s+minggu;\\s+sesi\\s+terpanjang\\s+([0-9]+(?:\\.[0-9]+)?)\\s+km\\s+dalam\\s+([1-9][0-9]*)\\s+menit$",
+          "requires_explicit_easy": true,
+          "min_frequency_per_week": 2,
+          "min_longest_run_km": 5.0,
+          "min_longest_run_minutes": 35,
+          "weekly_distance_range_km": null,
+          "weekly_minutes_range": null,
+          "no_inference_or_typo_correction": true
+        },
+        "date": {
+          "first_session_offset_days": -80,
+          "minimum_days_from_evaluation_date_to_race": 80,
+          "evaluation_date": "2026-12-25",
+          "rule": "tanggal_sesi = tanggal_perlombaan + day_offset; tolak jika tanggal sesi pertama sudah lewat pada tanggal evaluasi; jangan memadatkan jadwal"
+        },
+        "race_duration": {
+          "status": "belum_dapat_ditetapkan",
+          "blocking": true
+        }
+      },
+      "phases": [
+        {
+          "name": "Dasar",
+          "start_week": 1,
+          "end_week": 3,
+          "purpose": "Membangun rutinitas dan usaha mudah secara bertahap.",
+          "label_basis": "adaptasi_internal_katalog_bukan_nama_fase_sumber"
+        },
+        {
+          "name": "Pengembangan",
+          "start_week": 4,
+          "end_week": 10,
+          "purpose": "Menambah durasi/volume dan, bila ada di sumber, latihan terkendali.",
+          "label_basis": "adaptasi_internal_katalog_bukan_nama_fase_sumber"
+        },
+        {
+          "name": "Taper",
+          "start_week": 11,
+          "end_week": 12,
+          "purpose": "Mengurangi volume menjelang sesi uji atau lomba.",
+          "label_basis": "adaptasi_internal_katalog_bukan_nama_fase_sumber"
+        }
+      ],
+      "weeks": [
+        {
+          "week": 1,
+          "phase": "Dasar",
+          "is_lighter_week": false,
+          "notes": "Awal build-up; usaha mudah.",
+          "session_ids": [
+            "RUN-10K-12W-2D-W01-D1",
+            "RUN-10K-12W-2D-W01-D2"
+          ]
+        },
+        {
+          "week": 2,
+          "phase": "Dasar",
+          "is_lighter_week": false,
+          "notes": "Penambahan durasi bertahap.",
+          "session_ids": [
+            "RUN-10K-12W-2D-W02-D1",
+            "RUN-10K-12W-2D-W02-D2"
+          ]
+        },
+        {
+          "week": 3,
+          "phase": "Dasar",
+          "is_lighter_week": false,
+          "notes": "Akhir fase Dasar.",
+          "session_ids": [
+            "RUN-10K-12W-2D-W03-D1",
+            "RUN-10K-12W-2D-W03-D2"
+          ]
+        },
+        {
+          "week": 4,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Strides dimulai pada hari Rabu.",
+          "session_ids": [
+            "RUN-10K-12W-2D-W04-D1",
+            "RUN-10K-12W-2D-W04-D2"
+          ]
+        },
+        {
+          "week": 5,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Mengulang minggu 4; volume ditahan.",
+          "session_ids": [
+            "RUN-10K-12W-2D-W05-D1",
+            "RUN-10K-12W-2D-W05-D2"
+          ]
+        },
+        {
+          "week": 6,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Volume dan durasi lari panjang bertambah.",
+          "session_ids": [
+            "RUN-10K-12W-2D-W06-D1",
+            "RUN-10K-12W-2D-W06-D2"
+          ]
+        },
+        {
+          "week": 7,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Pekan dengan durasi tetap.",
+          "session_ids": [
+            "RUN-10K-12W-2D-W07-D1",
+            "RUN-10K-12W-2D-W07-D2"
+          ]
+        },
+        {
+          "week": 8,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Pekan dengan durasi tetap.",
+          "session_ids": [
+            "RUN-10K-12W-2D-W08-D1",
+            "RUN-10K-12W-2D-W08-D2"
+          ]
+        },
+        {
+          "week": 9,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Mengulang pola minggu 8.",
+          "session_ids": [
+            "RUN-10K-12W-2D-W09-D1",
+            "RUN-10K-12W-2D-W09-D2"
+          ]
+        },
+        {
+          "week": 10,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Pekan terakhir fase Pengembangan.",
+          "session_ids": [
+            "RUN-10K-12W-2D-W10-D1",
+            "RUN-10K-12W-2D-W10-D2"
+          ]
+        },
+        {
+          "week": 11,
+          "phase": "Taper",
+          "is_lighter_week": false,
+          "notes": "Volume dikurangi; masih ada strides.",
+          "session_ids": [
+            "RUN-10K-12W-2D-W11-D1",
+            "RUN-10K-12W-2D-W11-D2"
+          ]
+        },
+        {
+          "week": 12,
+          "phase": "Taper",
+          "is_lighter_week": false,
+          "notes": "Pekan uji/lomba; Rabu istirahat; tersedia shakeout Jumat.",
+          "session_ids": [
+            "RUN-10K-12W-2D-W12-D1",
+            "RUN-10K-12W-2D-W12-D2"
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "id": "RUN-10K-12W-2D-W01-D1",
+          "week": 1,
+          "day": "Rabu",
+          "day_offset": -80,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 24 menit",
+          "duration_minutes": 24,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 3.3,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 24 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 3.3 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W01-D2",
+          "week": 1,
+          "day": "Sabtu",
+          "day_offset": -77,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 43 menit",
+          "duration_minutes": 43,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 5.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 43 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 5.8 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W02-D1",
+          "week": 2,
+          "day": "Rabu",
+          "day_offset": -73,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 30 menit",
+          "duration_minutes": 30,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 4.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 30 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 4.0 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W02-D2",
+          "week": 2,
+          "day": "Sabtu",
+          "day_offset": -70,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 49 menit",
+          "duration_minutes": 49,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 6.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 49 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 6.5 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W03-D1",
+          "week": 3,
+          "day": "Rabu",
+          "day_offset": -66,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 36 menit",
+          "duration_minutes": 36,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 4.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 36 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 4.8 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W03-D2",
+          "week": 3,
+          "day": "Sabtu",
+          "day_offset": -63,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 54 menit",
+          "duration_minutes": 54,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 7.3,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 54 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 7.3 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W04-D1",
+          "week": 4,
+          "day": "Rabu",
+          "day_offset": -59,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 42 menit dengan strides",
+          "duration_minutes": 42,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 5.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 42 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 5.5 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W04-D2",
+          "week": 4,
+          "day": "Sabtu",
+          "day_offset": -56,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 60 menit",
+          "duration_minutes": 60,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 8.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 60 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 8.0 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W05-D1",
+          "week": 5,
+          "day": "Rabu",
+          "day_offset": -52,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 42 menit dengan strides",
+          "duration_minutes": 42,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 5.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 42 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 5.5 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W05-D2",
+          "week": 5,
+          "day": "Sabtu",
+          "day_offset": -49,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 60 menit",
+          "duration_minutes": 60,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 8.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 60 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 8.0 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W06-D1",
+          "week": 6,
+          "day": "Rabu",
+          "day_offset": -45,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 46 menit dengan strides",
+          "duration_minutes": 46,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 6.2,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 46 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 6.2 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W06-D2",
+          "week": 6,
+          "day": "Sabtu",
+          "day_offset": -42,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 64 menit",
+          "duration_minutes": 64,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 8.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 64 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 8.8 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W07-D1",
+          "week": 7,
+          "day": "Rabu",
+          "day_offset": -38,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 49 menit dengan strides",
+          "duration_minutes": 49,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 6.7,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 49 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 6.7 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W07-D2",
+          "week": 7,
+          "day": "Sabtu",
+          "day_offset": -35,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 65 menit",
+          "duration_minutes": 65,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 9.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 65 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 9.0 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W08-D1",
+          "week": 8,
+          "day": "Rabu",
+          "day_offset": -31,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 50 menit dengan strides",
+          "duration_minutes": 50,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 6.7,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 50 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 6.7 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W08-D2",
+          "week": 8,
+          "day": "Sabtu",
+          "day_offset": -28,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 65 menit",
+          "duration_minutes": 65,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 9.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 65 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 9.0 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W09-D1",
+          "week": 9,
+          "day": "Rabu",
+          "day_offset": -24,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 50 menit dengan strides",
+          "duration_minutes": 50,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 6.7,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 50 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 6.7 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W09-D2",
+          "week": 9,
+          "day": "Sabtu",
+          "day_offset": -21,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 65 menit",
+          "duration_minutes": 65,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 9.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 65 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 9.0 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W10-D1",
+          "week": 10,
+          "day": "Rabu",
+          "day_offset": -17,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 49 menit dengan strides",
+          "duration_minutes": 49,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 6.7,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 49 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 6.7 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W10-D2",
+          "week": 10,
+          "day": "Sabtu",
+          "day_offset": -14,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 65 menit",
+          "duration_minutes": 65,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 9.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 65 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 9.0 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W11-D1",
+          "week": 11,
+          "day": "Rabu",
+          "day_offset": -10,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 40 menit dengan strides",
+          "duration_minutes": 40,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 5.7,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 40 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 5.7 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W11-D2",
+          "week": 11,
+          "day": "Sabtu",
+          "day_offset": -7,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 44 menit",
+          "duration_minutes": 44,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 6.3,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 44 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 6.3 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W12-D1",
+          "week": 12,
+          "day": "Jumat",
+          "day_offset": -1,
+          "blueprint_code": "SH",
+          "objective": "Shakeout mudah sebelum lomba",
+          "duration_minutes": 20,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 3.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Shakeout: lari sangat mudah selama 20 menit dan akhiri dengan beberapa strides pendek sekitar 100 m yang rileks. Contoh volume sumber 3.0 km.",
+            "pendinginan": null,
+            "tips": "Jangan menjadikan shakeout sebagai uji kebugaran atau menambah sesi berat."
+          }
+        },
+        {
+          "id": "RUN-10K-12W-2D-W12-D2",
+          "week": 12,
+          "day": "Sabtu",
+          "day_offset": 0,
+          "blueprint_code": "UJI",
+          "objective": "Sesi uji atau lomba",
+          "duration_minutes": null,
+          "duration_status": "tidak_tersedia_di_sumber",
+          "intensity": "Uji/lomba",
+          "source_example_distance_km": 10.0,
+          "is_race": true,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Selesaikan 10K secara terus-menerus sebagai sesi uji atau lomba, sesuai kemampuan dan kondisi hari itu. Durasi sesi belum dapat ditetapkan.",
+            "pendinginan": null,
+            "tips": "Gunakan usaha terkendali yang dikenal dari latihan. Jangan memakai target_waktu untuk menghitung pace atau zona; rencana ini tidak menjamin waktu atau kesiapan lomba."
+          },
+          "duration_blocker": "Durasi sesi lomba tidak tersedia di sumber; kolom sesi_latihan.durasi_menit NOT NULL sehingga sesi belum dapat dipersistensi."
+        }
+      ],
+      "references": [
+        {
+          "source_id": "S7",
+          "role": "struktur_jadwal_dan_prasyarat_sumber"
+        },
+        {
+          "source_id": "S1",
+          "role": "konteks_periodisasi_dan_beban"
+        },
+        {
+          "source_id": "S3",
+          "role": "batas_bukti_paramater_dan_cedera"
+        },
+        {
+          "source_id": "S4",
+          "role": "pemantauan_beban_persepsi"
+        }
+      ],
+      "review_status": "DRAFT",
+      "review": {
+        "professional_validation": "belum_ada",
+        "po_template_approval": "belum_ada",
+        "activation_ready": false,
+        "activation_blockers": [
+          "Durasi sesi lomba belum dapat ditetapkan; kolom durasi_menit NOT NULL.",
+          "Angka durasi sesi berasal dari waktu pelari contoh dan penggunaan durasi tetap adalah adaptasi internal yang belum disetujui.",
+          "Status konten baru DRAFT; belum ada review profesional dan persetujuan template oleh PO."
+        ]
+      },
+      "notes": [
+        "Tanggal sumber: Rabu dan Sabtu. Hari adalah contoh sumber.",
+        "Minggu 5 mengulang minggu 4; minggu 7-10 memakai durasi terjadwal yang sama.",
+        "Minggu 12 tidak memiliki sesi Rabu; hanya shakeout Jumat dan 10K Sabtu.",
+        "Sumber menyebut shakeout dapat dimatikan; katalog ini memasukkannya sebagai sesi wajib sebelum PO memutuskan sebaliknya.",
+        "Durasi lomba tidak tersedia di sumber."
+      ]
+    },
+    {
+      "code": "RUN-21K-12W-3D",
+      "name": "Persiapan half marathon - 12 minggu, 3 hari",
+      "sport": "lari",
+      "target_distance_km": 21.1,
+      "duration_weeks": 12,
+      "sessions_per_week": 3,
+      "required_available_days": 3,
+      "max_known_duration_minutes": 113,
+      "eligibility": {
+        "rule_set": "veloa-eligibility-v1",
+        "sport_exact": "lari",
+        "target_distance_km_exact": 21.1,
+        "target_distance_requires_explicit_source_value": true,
+        "experience": {
+          "pattern": "^([1-9][0-9]*)\\s*(bulan|tahun)$",
+          "accepted_units": [
+            "bulan",
+            "tahun"
+          ],
+          "reject_without_correction": [
+            "6 bula",
+            "3 bln",
+            "0 bulan"
+          ]
+        },
+        "availability": {
+          "pattern": "^([1-7])\\s*hari\\s+per\\s?minggu\\s+([1-9][0-9]*)\\s+menit$",
+          "min_days_available_per_week": 3,
+          "min_minutes_per_available_session": 113,
+          "minutes_interpretation": "kapasitas per sesi yang tersedia; belum dikonfirmasi PO sebagai batas mingguan"
+        },
+        "history": {
+          "pattern": "^lari\\s+mudah\\s+rutin\\s+([1-7])\\s+kali\\s+seminggu;\\s+total\\s+([1-9][0-9]*)\\s+km\\s+per\\s+minggu;\\s+total\\s+([1-9][0-9]*)\\s+menit\\s+per\\s+minggu;\\s+sesi\\s+terpanjang\\s+([0-9]+(?:\\.[0-9]+)?)\\s+km\\s+dalam\\s+([1-9][0-9]*)\\s+menit$",
+          "requires_explicit_easy": true,
+          "min_frequency_per_week": 3,
+          "min_longest_run_km": null,
+          "min_longest_run_minutes": 90,
+          "weekly_distance_range_km": null,
+          "weekly_minutes_range": [
+            170,
+            190
+          ],
+          "no_inference_or_typo_correction": true
+        },
+        "date": {
+          "first_session_offset_days": -82,
+          "minimum_days_from_evaluation_date_to_race": 82,
+          "evaluation_date": "2026-12-25",
+          "rule": "tanggal_sesi = tanggal_perlombaan + day_offset; tolak jika tanggal sesi pertama sudah lewat pada tanggal evaluasi; jangan memadatkan jadwal"
+        },
+        "race_duration": {
+          "status": "belum_dapat_ditetapkan",
+          "blocking": true
+        }
+      },
+      "phases": [
+        {
+          "name": "Dasar",
+          "start_week": 1,
+          "end_week": 2,
+          "purpose": "Membangun rutinitas dan usaha mudah secara bertahap.",
+          "label_basis": "adaptasi_internal_katalog_bukan_nama_fase_sumber"
+        },
+        {
+          "name": "Pengembangan",
+          "start_week": 3,
+          "end_week": 10,
+          "purpose": "Menambah durasi/volume dan, bila ada di sumber, latihan terkendali.",
+          "label_basis": "adaptasi_internal_katalog_bukan_nama_fase_sumber"
+        },
+        {
+          "name": "Taper",
+          "start_week": 11,
+          "end_week": 12,
+          "purpose": "Mengurangi volume menjelang sesi uji atau lomba.",
+          "label_basis": "adaptasi_internal_katalog_bukan_nama_fase_sumber"
+        }
+      ],
+      "weeks": [
+        {
+          "week": 1,
+          "phase": "Dasar",
+          "is_lighter_week": false,
+          "notes": "Awal fase Dasar; seluruh lari mudah.",
+          "session_ids": [
+            "RUN-21K-12W-3D-W01-D1",
+            "RUN-21K-12W-3D-W01-D2",
+            "RUN-21K-12W-3D-W01-D3"
+          ]
+        },
+        {
+          "week": 2,
+          "phase": "Dasar",
+          "is_lighter_week": false,
+          "notes": "Lanjut usaha mudah sebelum latihan ambang.",
+          "session_ids": [
+            "RUN-21K-12W-3D-W02-D1",
+            "RUN-21K-12W-3D-W02-D2",
+            "RUN-21K-12W-3D-W02-D3"
+          ]
+        },
+        {
+          "week": 3,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Latihan ambang dimulai; lari panjang berpenutup lebih cepat.",
+          "session_ids": [
+            "RUN-21K-12W-3D-W03-D1",
+            "RUN-21K-12W-3D-W03-D2",
+            "RUN-21K-12W-3D-W03-D3"
+          ]
+        },
+        {
+          "week": 4,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Lari ambang berkelanjutan dan lari panjang mudah.",
+          "session_ids": [
+            "RUN-21K-12W-3D-W04-D1",
+            "RUN-21K-12W-3D-W04-D2",
+            "RUN-21K-12W-3D-W04-D3"
+          ]
+        },
+        {
+          "week": 5,
+          "phase": "Pengembangan",
+          "is_lighter_week": true,
+          "notes": "Pekan ringan; volume lebih rendah.",
+          "session_ids": [
+            "RUN-21K-12W-3D-W05-D1",
+            "RUN-21K-12W-3D-W05-D2",
+            "RUN-21K-12W-3D-W05-D3"
+          ]
+        },
+        {
+          "week": 6,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Fartlek ambang dan lari panjang 17 km.",
+          "session_ids": [
+            "RUN-21K-12W-3D-W06-D1",
+            "RUN-21K-12W-3D-W06-D2",
+            "RUN-21K-12W-3D-W06-D3"
+          ]
+        },
+        {
+          "week": 7,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Latihan ambang berulang; lari panjang lebih pendek.",
+          "session_ids": [
+            "RUN-21K-12W-3D-W07-D1",
+            "RUN-21K-12W-3D-W07-D2",
+            "RUN-21K-12W-3D-W07-D3"
+          ]
+        },
+        {
+          "week": 8,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Lari ambang berkelanjutan dan lari panjang 17 km.",
+          "session_ids": [
+            "RUN-21K-12W-3D-W08-D1",
+            "RUN-21K-12W-3D-W08-D2",
+            "RUN-21K-12W-3D-W08-D3"
+          ]
+        },
+        {
+          "week": 9,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Latihan ambang berulang; lari panjang 12,8 km.",
+          "session_ids": [
+            "RUN-21K-12W-3D-W09-D1",
+            "RUN-21K-12W-3D-W09-D2",
+            "RUN-21K-12W-3D-W09-D3"
+          ]
+        },
+        {
+          "week": 10,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Pekan terakhir Pengembangan; lari panjang 17 km.",
+          "session_ids": [
+            "RUN-21K-12W-3D-W10-D1",
+            "RUN-21K-12W-3D-W10-D2",
+            "RUN-21K-12W-3D-W10-D3"
+          ]
+        },
+        {
+          "week": 11,
+          "phase": "Taper",
+          "is_lighter_week": false,
+          "notes": "Taper dimulai; semua durasi berkurang.",
+          "session_ids": [
+            "RUN-21K-12W-3D-W11-D1",
+            "RUN-21K-12W-3D-W11-D2",
+            "RUN-21K-12W-3D-W11-D3"
+          ]
+        },
+        {
+          "week": 12,
+          "phase": "Taper",
+          "is_lighter_week": false,
+          "notes": "Pekan lomba; Selasa pickup, Sabtu shakeout, Minggu half marathon.",
+          "session_ids": [
+            "RUN-21K-12W-3D-W12-D1",
+            "RUN-21K-12W-3D-W12-D2",
+            "RUN-21K-12W-3D-W12-D3"
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "id": "RUN-21K-12W-3D-W01-D1",
+          "week": 1,
+          "day": "Selasa",
+          "day_offset": -82,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 43 menit",
+          "duration_minutes": 43,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 6.4,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 43 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 6.4 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W01-D2",
+          "week": 1,
+          "day": "Kamis",
+          "day_offset": -80,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 43 menit",
+          "duration_minutes": 43,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 6.4,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 43 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 6.4 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W01-D3",
+          "week": 1,
+          "day": "Minggu",
+          "day_offset": -77,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 98 menit",
+          "duration_minutes": 98,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 14.3,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 98 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 14.3 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W02-D1",
+          "week": 2,
+          "day": "Selasa",
+          "day_offset": -75,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 52 menit",
+          "duration_minutes": 52,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 7.6,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 52 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 7.6 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W02-D2",
+          "week": 2,
+          "day": "Kamis",
+          "day_offset": -73,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 52 menit",
+          "duration_minutes": 52,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 7.6,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 52 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 7.6 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W02-D3",
+          "week": 2,
+          "day": "Minggu",
+          "day_offset": -70,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 99 menit",
+          "duration_minutes": 99,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 14.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 99 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 14.5 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W03-D1",
+          "week": 3,
+          "day": "Selasa",
+          "day_offset": -68,
+          "blueprint_code": "AR",
+          "objective": "Latihan ambang berulang 3 x 4 menit",
+          "duration_minutes": 47,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Ambang",
+          "source_example_distance_km": 7.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "20 menit lari mudah.",
+            "latihan_inti": "Lakukan 3 repetisi 4 menit pada usaha ambang; setiap repetisi diikuti 1 menit jogging mudah.",
+            "pendinginan": "12 menit lari mudah.",
+            "tips": "Usaha ambang nyaman tetapi berat dan masih memungkinkan kalimat pendek; jaga usaha serupa tiap repetisi. Jika napas terlalu berat atau belum pulih, lakukan seluruh sesi dengan mudah untuk durasi total yang sama."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W03-D2",
+          "week": 3,
+          "day": "Kamis",
+          "day_offset": -66,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 66 menit dengan strides",
+          "duration_minutes": 66,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 9.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 66 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 9.5 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W03-D3",
+          "week": 3,
+          "day": "Minggu",
+          "day_offset": -63,
+          "blueprint_code": "PL",
+          "objective": "Lari panjang dengan penutup lebih cepat",
+          "duration_minutes": 107,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + akhir lebih cepat",
+          "source_example_distance_km": 15.9,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "85 menit lari mudah.",
+            "latihan_inti": "22 menit terakhir pada pace maraton contoh, sedikit lebih cepat daripada mudah; jaga usaha tetap terkendali.",
+            "pendinginan": null,
+            "tips": "Blok akhir bukan sprint dan bukan target waktu dari data pengguna. Pertahankan usaha mudah sampai bagian penutup."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W04-D1",
+          "week": 4,
+          "day": "Selasa",
+          "day_offset": -61,
+          "blueprint_code": "AB",
+          "objective": "Lari ambang berkelanjutan 12 menit",
+          "duration_minutes": 64,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Ambang",
+          "source_example_distance_km": 9.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "37 menit lari mudah.",
+            "latihan_inti": "Lari berkelanjutan selama 12 menit pada usaha ambang.",
+            "pendinginan": "15 menit lari mudah.",
+            "tips": "Jaga usaha ambang terkendali, bukan sprint. Jika terlalu berat, lakukan seluruh sesi dengan mudah untuk durasi total yang sama."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W04-D2",
+          "week": 4,
+          "day": "Kamis",
+          "day_offset": -59,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 66 menit dengan strides",
+          "duration_minutes": 66,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 9.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 66 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 9.5 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W04-D3",
+          "week": 4,
+          "day": "Minggu",
+          "day_offset": -56,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 99 menit",
+          "duration_minutes": 99,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 14.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 99 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 14.5 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W05-D1",
+          "week": 5,
+          "day": "Selasa",
+          "day_offset": -54,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 52 menit dengan strides",
+          "duration_minutes": 52,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 7.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 52 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 7.5 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W05-D2",
+          "week": 5,
+          "day": "Kamis",
+          "day_offset": -52,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 51 menit",
+          "duration_minutes": 51,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 7.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 51 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 7.5 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W05-D3",
+          "week": 5,
+          "day": "Minggu",
+          "day_offset": -49,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 76 menit",
+          "duration_minutes": 76,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 11.1,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 76 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 11.1 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W06-D1",
+          "week": 6,
+          "day": "Selasa",
+          "day_offset": -47,
+          "blueprint_code": "AR",
+          "objective": "Latihan ambang berulang 5 x 3 menit",
+          "duration_minutes": 60,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Ambang",
+          "source_example_distance_km": 9.2,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "24 menit lari mudah.",
+            "latihan_inti": "Lakukan 5 repetisi 3 menit pada usaha ambang; setiap repetisi diikuti 1 menit 30 detik jogging mudah.",
+            "pendinginan": "13.5 menit lari mudah.",
+            "tips": "Usaha ambang nyaman tetapi berat dan masih memungkinkan kalimat pendek; jaga usaha serupa tiap repetisi. Jika napas terlalu berat atau belum pulih, lakukan seluruh sesi dengan mudah untuk durasi total yang sama."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W06-D2",
+          "week": 6,
+          "day": "Kamis",
+          "day_offset": -45,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 66 menit dengan strides",
+          "duration_minutes": 66,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 9.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 66 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 9.8 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W06-D3",
+          "week": 6,
+          "day": "Minggu",
+          "day_offset": -42,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 113 menit",
+          "duration_minutes": 113,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 17.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 113 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 17.0 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W07-D1",
+          "week": 7,
+          "day": "Selasa",
+          "day_offset": -40,
+          "blueprint_code": "AR",
+          "objective": "Latihan ambang berulang 3 x 5 menit",
+          "duration_minutes": 64,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Ambang",
+          "source_example_distance_km": 9.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "32 menit lari mudah.",
+            "latihan_inti": "Lakukan 3 repetisi 5 menit pada usaha ambang; setiap repetisi diikuti 1 menit jogging mudah.",
+            "pendinginan": "14 menit lari mudah.",
+            "tips": "Usaha ambang nyaman tetapi berat dan masih memungkinkan kalimat pendek; jaga usaha serupa tiap repetisi. Jika napas terlalu berat atau belum pulih, lakukan seluruh sesi dengan mudah untuk durasi total yang sama."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W07-D2",
+          "week": 7,
+          "day": "Kamis",
+          "day_offset": -38,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 66 menit dengan strides",
+          "duration_minutes": 66,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 9.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 66 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 9.8 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W07-D3",
+          "week": 7,
+          "day": "Minggu",
+          "day_offset": -35,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 96 menit",
+          "duration_minutes": 96,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 14.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 96 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 14.5 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W08-D1",
+          "week": 8,
+          "day": "Selasa",
+          "day_offset": -33,
+          "blueprint_code": "AB",
+          "objective": "Lari ambang berkelanjutan 20 menit",
+          "duration_minutes": 59,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Ambang",
+          "source_example_distance_km": 9.2,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "24 menit lari mudah.",
+            "latihan_inti": "Lari berkelanjutan selama 20 menit pada usaha ambang.",
+            "pendinginan": "15 menit lari mudah.",
+            "tips": "Jaga usaha ambang terkendali, bukan sprint. Jika terlalu berat, lakukan seluruh sesi dengan mudah untuk durasi total yang sama."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W08-D2",
+          "week": 8,
+          "day": "Kamis",
+          "day_offset": -31,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 66 menit dengan strides",
+          "duration_minutes": 66,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 9.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 66 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 9.8 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W08-D3",
+          "week": 8,
+          "day": "Minggu",
+          "day_offset": -28,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 113 menit",
+          "duration_minutes": 113,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 17.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 113 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 17.0 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W09-D1",
+          "week": 9,
+          "day": "Selasa",
+          "day_offset": -26,
+          "blueprint_code": "AR",
+          "objective": "Latihan ambang berulang 4 x 5 menit",
+          "duration_minutes": 74,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Ambang",
+          "source_example_distance_km": 11.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "36 menit lari mudah.",
+            "latihan_inti": "Lakukan 4 repetisi 5 menit pada usaha ambang; setiap repetisi diikuti 1 menit jogging mudah.",
+            "pendinginan": "14 menit lari mudah.",
+            "tips": "Usaha ambang nyaman tetapi berat dan masih memungkinkan kalimat pendek; jaga usaha serupa tiap repetisi. Jika napas terlalu berat atau belum pulih, lakukan seluruh sesi dengan mudah untuk durasi total yang sama."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W09-D2",
+          "week": 9,
+          "day": "Kamis",
+          "day_offset": -24,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 78 menit dengan strides",
+          "duration_minutes": 78,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 11.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 78 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 11.5 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W09-D3",
+          "week": 9,
+          "day": "Minggu",
+          "day_offset": -21,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 85 menit",
+          "duration_minutes": 85,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 12.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 85 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 12.8 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W10-D1",
+          "week": 10,
+          "day": "Selasa",
+          "day_offset": -19,
+          "blueprint_code": "AR",
+          "objective": "Latihan ambang berulang 4 x 5 menit",
+          "duration_minutes": 43,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Ambang",
+          "source_example_distance_km": 7.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "12 menit lari mudah.",
+            "latihan_inti": "Lakukan 4 repetisi 5 menit pada usaha ambang; setiap repetisi diikuti 1 menit jogging mudah.",
+            "pendinginan": "7 menit lari mudah.",
+            "tips": "Usaha ambang nyaman tetapi berat dan masih memungkinkan kalimat pendek; jaga usaha serupa tiap repetisi. Jika napas terlalu berat atau belum pulih, lakukan seluruh sesi dengan mudah untuk durasi total yang sama."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W10-D2",
+          "week": 10,
+          "day": "Kamis",
+          "day_offset": -17,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 81 menit dengan strides",
+          "duration_minutes": 81,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 12.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 81 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 12.0 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W10-D3",
+          "week": 10,
+          "day": "Minggu",
+          "day_offset": -14,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 113 menit",
+          "duration_minutes": 113,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 17.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 113 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 17.0 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W11-D1",
+          "week": 11,
+          "day": "Selasa",
+          "day_offset": -12,
+          "blueprint_code": "AR",
+          "objective": "Latihan ambang berulang 3 x 4 menit",
+          "duration_minutes": 37,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Ambang",
+          "source_example_distance_km": 5.9,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "14 menit lari mudah.",
+            "latihan_inti": "Lakukan 3 repetisi 4 menit pada usaha ambang; setiap repetisi diikuti 1 menit jogging mudah.",
+            "pendinginan": "8 menit lari mudah.",
+            "tips": "Usaha ambang nyaman tetapi berat dan masih memungkinkan kalimat pendek; jaga usaha serupa tiap repetisi. Jika napas terlalu berat atau belum pulih, lakukan seluruh sesi dengan mudah untuk durasi total yang sama."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W11-D2",
+          "week": 11,
+          "day": "Kamis",
+          "day_offset": -10,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 63 menit dengan strides",
+          "duration_minutes": 63,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 9.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 63 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 9.5 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W11-D3",
+          "week": 11,
+          "day": "Minggu",
+          "day_offset": -7,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 69 menit",
+          "duration_minutes": 69,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 10.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 69 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 10.5 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W12-D1",
+          "week": 12,
+          "day": "Selasa",
+          "day_offset": -5,
+          "blueprint_code": "PS",
+          "objective": "Lari mudah dengan pickup singkat",
+          "duration_minutes": 49,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + pickup",
+          "source_example_distance_km": 7.3,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "24 menit lari mudah.",
+            "latihan_inti": "Lakukan 4 repetisi 1 menit pickup terkendali; setiap repetisi diikuti 2 menit lari mudah.",
+            "pendinginan": "13 menit lari mudah.",
+            "tips": "Pickup lebih singkat daripada latihan ambang dan bukan sprint. Jangan mengejar target waktu pengguna."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W12-D2",
+          "week": 12,
+          "day": "Sabtu",
+          "day_offset": -1,
+          "blueprint_code": "SH",
+          "objective": "Shakeout mudah sebelum lomba",
+          "duration_minutes": 20,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 3.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Shakeout: lari sangat mudah selama 20 menit dan akhiri dengan beberapa strides pendek sekitar 100 m yang rileks. Contoh volume sumber 3.0 km.",
+            "pendinginan": null,
+            "tips": "Jangan menjadikan shakeout sebagai uji kebugaran atau menambah sesi berat."
+          }
+        },
+        {
+          "id": "RUN-21K-12W-3D-W12-D3",
+          "week": 12,
+          "day": "Minggu",
+          "day_offset": 0,
+          "blueprint_code": "UJI",
+          "objective": "Sesi uji atau lomba",
+          "duration_minutes": null,
+          "duration_status": "tidak_tersedia_di_sumber",
+          "intensity": "Uji/lomba",
+          "source_example_distance_km": 21.1,
+          "is_race": true,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Selesaikan half marathon 21,1 km sebagai sesi uji atau lomba secara terkendali. Durasi sesi belum dapat ditetapkan.",
+            "pendinginan": null,
+            "tips": "Mulai dengan usaha terkendali; jangan mengikuti pelari yang terlalu cepat di awal. Jangan memakai target_waktu untuk menghitung pace atau zona; rencana ini tidak menjamin waktu atau kesiapan lomba."
+          },
+          "duration_blocker": "Durasi sesi lomba tidak tersedia di sumber; kolom sesi_latihan.durasi_menit NOT NULL sehingga sesi belum dapat dipersistensi."
+        }
+      ],
+      "references": [
+        {
+          "source_id": "S8",
+          "role": "struktur_jadwal_dan_prasyarat_sumber"
+        },
+        {
+          "source_id": "S1",
+          "role": "konteks_periodisasi_dan_beban"
+        },
+        {
+          "source_id": "S2",
+          "role": "bukti_distorsi_intensitas_dan_waktu"
+        },
+        {
+          "source_id": "S3",
+          "role": "batas_bukti_paramater_dan_cedera"
+        },
+        {
+          "source_id": "S4",
+          "role": "pemantauan_beban_persepsi"
+        }
+      ],
+      "review_status": "DRAFT",
+      "review": {
+        "professional_validation": "belum_ada",
+        "po_template_approval": "belum_ada",
+        "activation_ready": false,
+        "activation_blockers": [
+          "Durasi sesi lomba belum dapat ditetapkan; kolom durasi_menit NOT NULL.",
+          "Angka durasi sesi berasal dari waktu pelari contoh dan penggunaan durasi tetap adalah adaptasi internal yang belum disetujui.",
+          "Status konten baru DRAFT; belum ada review profesional dan persetujuan template oleh PO."
+        ]
+      },
+      "notes": [
+        "Tanggal sumber: Selasa, Kamis, Minggu. Hari adalah contoh sumber.",
+        "Minggu 5 adalah pekan ringan sesuai sumber.",
+        "Pada minggu 12 sumber hanya menjadwalkan Selasa, shakeout Sabtu, dan lomba Minggu; Kamis istirahat.",
+        "Sumber menyebut shakeout dapat dimatikan; katalog ini memasukkannya sebagai sesi wajib sebelum PO memutuskan sebaliknya.",
+        "Halaman sumber menyebut kebutuhan hingga sekitar 80 menit sesi hari kerja; baris jadwal aktual memiliki sesi mudah Kamis minggu 10 selama 81 menit, sehingga kapasitas memakai angka jadwal 81 menit dan durasi maksimum diketahui 113 menit.",
+        "Durasi lomba tidak tersedia di sumber."
+      ]
+    },
+    {
+      "code": "RUN-21K-16W-2D",
+      "name": "Persiapan half marathon - 16 minggu, 2 hari",
+      "sport": "lari",
+      "target_distance_km": 21.1,
+      "duration_weeks": 16,
+      "sessions_per_week": 2,
+      "required_available_days": 3,
+      "max_known_duration_minutes": 93,
+      "eligibility": {
+        "rule_set": "veloa-eligibility-v1",
+        "sport_exact": "lari",
+        "target_distance_km_exact": 21.1,
+        "target_distance_requires_explicit_source_value": true,
+        "experience": {
+          "pattern": "^([1-9][0-9]*)\\s*(bulan|tahun)$",
+          "accepted_units": [
+            "bulan",
+            "tahun"
+          ],
+          "reject_without_correction": [
+            "6 bula",
+            "3 bln",
+            "0 bulan"
+          ]
+        },
+        "availability": {
+          "pattern": "^([1-7])\\s*hari\\s+per\\s?minggu\\s+([1-9][0-9]*)\\s+menit$",
+          "min_days_available_per_week": 3,
+          "min_minutes_per_available_session": 93,
+          "minutes_interpretation": "kapasitas per sesi yang tersedia; belum dikonfirmasi PO sebagai batas mingguan"
+        },
+        "history": {
+          "pattern": "^lari\\s+mudah\\s+rutin\\s+([1-7])\\s+kali\\s+seminggu;\\s+total\\s+([1-9][0-9]*)\\s+km\\s+per\\s+minggu;\\s+total\\s+([1-9][0-9]*)\\s+menit\\s+per\\s+minggu;\\s+sesi\\s+terpanjang\\s+([0-9]+(?:\\.[0-9]+)?)\\s+km\\s+dalam\\s+([1-9][0-9]*)\\s+menit$",
+          "requires_explicit_easy": true,
+          "min_frequency_per_week": 2,
+          "min_longest_run_km": 10.0,
+          "min_longest_run_minutes": null,
+          "weekly_distance_range_km": null,
+          "weekly_minutes_range": null,
+          "no_inference_or_typo_correction": true
+        },
+        "date": {
+          "first_session_offset_days": -109,
+          "minimum_days_from_evaluation_date_to_race": 109,
+          "evaluation_date": "2026-12-25",
+          "rule": "tanggal_sesi = tanggal_perlombaan + day_offset; tolak jika tanggal sesi pertama sudah lewat pada tanggal evaluasi; jangan memadatkan jadwal"
+        },
+        "race_duration": {
+          "status": "belum_dapat_ditetapkan",
+          "blocking": true
+        }
+      },
+      "phases": [
+        {
+          "name": "Dasar",
+          "start_week": 1,
+          "end_week": 5,
+          "purpose": "Membangun rutinitas dan usaha mudah secara bertahap.",
+          "label_basis": "adaptasi_internal_katalog_bukan_nama_fase_sumber"
+        },
+        {
+          "name": "Pengembangan",
+          "start_week": 6,
+          "end_week": 14,
+          "purpose": "Menambah durasi/volume dan, bila ada di sumber, latihan terkendali.",
+          "label_basis": "adaptasi_internal_katalog_bukan_nama_fase_sumber"
+        },
+        {
+          "name": "Taper",
+          "start_week": 15,
+          "end_week": 16,
+          "purpose": "Mengurangi volume menjelang sesi uji atau lomba.",
+          "label_basis": "adaptasi_internal_katalog_bukan_nama_fase_sumber"
+        }
+      ],
+      "weeks": [
+        {
+          "week": 1,
+          "phase": "Dasar",
+          "is_lighter_week": false,
+          "notes": "Awal build-up dua hari per minggu.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W01-D1",
+            "RUN-21K-16W-2D-W01-D2"
+          ]
+        },
+        {
+          "week": 2,
+          "phase": "Dasar",
+          "is_lighter_week": false,
+          "notes": "Lanjut lari mudah dan lari panjang.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W02-D1",
+            "RUN-21K-16W-2D-W02-D2"
+          ]
+        },
+        {
+          "week": 3,
+          "phase": "Dasar",
+          "is_lighter_week": false,
+          "notes": "Strides dimulai pada hari Selasa.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W03-D1",
+            "RUN-21K-16W-2D-W03-D2"
+          ]
+        },
+        {
+          "week": 4,
+          "phase": "Dasar",
+          "is_lighter_week": false,
+          "notes": "Lanjut strides dan lari panjang mudah.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W04-D1",
+            "RUN-21K-16W-2D-W04-D2"
+          ]
+        },
+        {
+          "week": 5,
+          "phase": "Dasar",
+          "is_lighter_week": true,
+          "notes": "Pekan ringan pertama; volume diturunkan.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W05-D1",
+            "RUN-21K-16W-2D-W05-D2"
+          ]
+        },
+        {
+          "week": 6,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Latihan ambang dan lari panjang berpenutup lebih cepat dimulai.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W06-D1",
+            "RUN-21K-16W-2D-W06-D2"
+          ]
+        },
+        {
+          "week": 7,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Fartlek cepat pertama.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W07-D1",
+            "RUN-21K-16W-2D-W07-D2"
+          ]
+        },
+        {
+          "week": 8,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Lari ambang berkelanjutan.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W08-D1",
+            "RUN-21K-16W-2D-W08-D2"
+          ]
+        },
+        {
+          "week": 9,
+          "phase": "Pengembangan",
+          "is_lighter_week": true,
+          "notes": "Pekan ringan kedua.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W09-D1",
+            "RUN-21K-16W-2D-W09-D2"
+          ]
+        },
+        {
+          "week": 10,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Fartlek cepat dan lari panjang 14,3 km.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W10-D1",
+            "RUN-21K-16W-2D-W10-D2"
+          ]
+        },
+        {
+          "week": 11,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Fartlek ambang.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W11-D1",
+            "RUN-21K-16W-2D-W11-D2"
+          ]
+        },
+        {
+          "week": 12,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Fartlek cepat dan lari panjang 14,3 km.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W12-D1",
+            "RUN-21K-16W-2D-W12-D2"
+          ]
+        },
+        {
+          "week": 13,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Latihan ambang berulang.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W13-D1",
+            "RUN-21K-16W-2D-W13-D2"
+          ]
+        },
+        {
+          "week": 14,
+          "phase": "Pengembangan",
+          "is_lighter_week": false,
+          "notes": "Pekan terakhir Pengembangan; lari panjang 14,3 km.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W14-D1",
+            "RUN-21K-16W-2D-W14-D2"
+          ]
+        },
+        {
+          "week": 15,
+          "phase": "Taper",
+          "is_lighter_week": false,
+          "notes": "Taper dimulai; fartlek cepat lebih pendek.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W15-D1",
+            "RUN-21K-16W-2D-W15-D2"
+          ]
+        },
+        {
+          "week": 16,
+          "phase": "Taper",
+          "is_lighter_week": false,
+          "notes": "Pekan lomba; Selasa pickup, Jumat shakeout, Sabtu half marathon.",
+          "session_ids": [
+            "RUN-21K-16W-2D-W16-D1",
+            "RUN-21K-16W-2D-W16-D2",
+            "RUN-21K-16W-2D-W16-D3"
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "id": "RUN-21K-16W-2D-W01-D1",
+          "week": 1,
+          "day": "Selasa",
+          "day_offset": -109,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 35 menit",
+          "duration_minutes": 35,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 5.1,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 35 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 5.1 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W01-D2",
+          "week": 1,
+          "day": "Sabtu",
+          "day_offset": -105,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 68 menit",
+          "duration_minutes": 68,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 9.9,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 68 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 9.9 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W02-D1",
+          "week": 2,
+          "day": "Selasa",
+          "day_offset": -102,
+          "blueprint_code": "MD",
+          "objective": "Lari mudah 40 menit",
+          "duration_minutes": 40,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 5.9,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 40 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 5.9 km; waktu adalah acuan utama.",
+            "pendinginan": null,
+            "tips": "Jaga kemampuan berbicara dalam kalimat penuh. Jangan mengejar jarak contoh atau menambah blok cepat."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W02-D2",
+          "week": 2,
+          "day": "Sabtu",
+          "day_offset": -98,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 72 menit",
+          "duration_minutes": 72,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 10.6,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 72 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 10.6 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W03-D1",
+          "week": 3,
+          "day": "Selasa",
+          "day_offset": -95,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 47 menit dengan strides",
+          "duration_minutes": 47,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 6.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 47 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 6.8 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W03-D2",
+          "week": 3,
+          "day": "Sabtu",
+          "day_offset": -91,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 77 menit",
+          "duration_minutes": 77,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 11.3,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 77 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 11.3 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W04-D1",
+          "week": 4,
+          "day": "Selasa",
+          "day_offset": -88,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 53 menit dengan strides",
+          "duration_minutes": 53,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 7.6,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 53 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 7.6 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W04-D2",
+          "week": 4,
+          "day": "Sabtu",
+          "day_offset": -84,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 78 menit",
+          "duration_minutes": 78,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 11.4,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 78 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 11.4 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W05-D1",
+          "week": 5,
+          "day": "Selasa",
+          "day_offset": -81,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 48 menit dengan strides",
+          "duration_minutes": 48,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 6.9,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 48 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 6.9 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W05-D2",
+          "week": 5,
+          "day": "Sabtu",
+          "day_offset": -77,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 55 menit",
+          "duration_minutes": 55,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 8.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 55 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 8.0 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W06-D1",
+          "week": 6,
+          "day": "Selasa",
+          "day_offset": -74,
+          "blueprint_code": "AR",
+          "objective": "Latihan ambang berulang 3 x 4 menit",
+          "duration_minutes": 55,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Ambang",
+          "source_example_distance_km": 8.4,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "26 menit lari mudah.",
+            "latihan_inti": "Lakukan 3 repetisi 4 menit pada usaha ambang; setiap repetisi diikuti 1 menit jogging mudah.",
+            "pendinginan": "14 menit lari mudah.",
+            "tips": "Usaha ambang nyaman tetapi berat dan masih memungkinkan kalimat pendek; jaga usaha serupa tiap repetisi. Jika napas terlalu berat atau belum pulih, lakukan seluruh sesi dengan mudah untuk durasi total yang sama."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W06-D2",
+          "week": 6,
+          "day": "Sabtu",
+          "day_offset": -70,
+          "blueprint_code": "PL",
+          "objective": "Lari panjang dengan penutup lebih cepat",
+          "duration_minutes": 82,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + akhir lebih cepat",
+          "source_example_distance_km": 12.6,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "66 menit lari mudah.",
+            "latihan_inti": "16 menit terakhir pada pace maraton contoh, sedikit lebih cepat daripada mudah; jaga usaha tetap terkendali.",
+            "pendinginan": null,
+            "tips": "Blok akhir bukan sprint dan bukan target waktu dari data pengguna. Pertahankan usaha mudah sampai bagian penutup."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W07-D1",
+          "week": 7,
+          "day": "Selasa",
+          "day_offset": -67,
+          "blueprint_code": "FC",
+          "objective": "Fartlek cepat 6 x 1 menit",
+          "duration_minutes": 62,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Fartlek cepat",
+          "source_example_distance_km": 9.1,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "33 menit lari mudah.",
+            "latihan_inti": "Lakukan 6 repetisi 1 menit brisk yang kuat tetapi terkendali; setiap repetisi diikuti 1 menit 30 detik lari mudah.",
+            "pendinginan": "13.5 menit lari mudah.",
+            "tips": "Brisk bukan sprint. Kembalikan usaha ke mudah pada tiap pemulihan; bila terlalu berat, lakukan seluruh sesi dengan mudah."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W07-D2",
+          "week": 7,
+          "day": "Sabtu",
+          "day_offset": -63,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 91 menit",
+          "duration_minutes": 91,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 13.7,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 91 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 13.7 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W08-D1",
+          "week": 8,
+          "day": "Selasa",
+          "day_offset": -60,
+          "blueprint_code": "AB",
+          "objective": "Lari ambang berkelanjutan 12 menit",
+          "duration_minutes": 64,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Ambang",
+          "source_example_distance_km": 9.8,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "37 menit lari mudah.",
+            "latihan_inti": "Lari berkelanjutan selama 12 menit pada usaha ambang.",
+            "pendinginan": "15 menit lari mudah.",
+            "tips": "Jaga usaha ambang terkendali, bukan sprint. Jika terlalu berat, lakukan seluruh sesi dengan mudah untuk durasi total yang sama."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W08-D2",
+          "week": 8,
+          "day": "Sabtu",
+          "day_offset": -56,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 81 menit",
+          "duration_minutes": 81,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 12.1,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 81 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 12.1 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W09-D1",
+          "week": 9,
+          "day": "Selasa",
+          "day_offset": -53,
+          "blueprint_code": "MS",
+          "objective": "Lari mudah 56 menit dengan strides",
+          "duration_minutes": 56,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 8.2,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari mudah selama 56 menit, lalu akhiri dengan beberapa strides: akselerasi pendek dan rileks sekitar 100 m, bukan sprint. Contoh volume sumber 8.2 km.",
+            "pendinginan": null,
+            "tips": "Strides adalah satu-satunya bagian lebih cepat. Jangan menambah blok cepat lain atau mengubahnya menjadi sprint."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W09-D2",
+          "week": 9,
+          "day": "Sabtu",
+          "day_offset": -49,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 64 menit",
+          "duration_minutes": 64,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 9.6,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 64 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 9.6 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W10-D1",
+          "week": 10,
+          "day": "Selasa",
+          "day_offset": -46,
+          "blueprint_code": "FC",
+          "objective": "Fartlek cepat 7 x 1 menit",
+          "duration_minutes": 63,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Fartlek cepat",
+          "source_example_distance_km": 9.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "32 menit lari mudah.",
+            "latihan_inti": "Lakukan 7 repetisi 1 menit brisk yang kuat tetapi terkendali; setiap repetisi diikuti 1 menit 30 detik lari mudah.",
+            "pendinginan": "13.5 menit lari mudah.",
+            "tips": "Brisk bukan sprint. Kembalikan usaha ke mudah pada tiap pemulihan; bila terlalu berat, lakukan seluruh sesi dengan mudah."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W10-D2",
+          "week": 10,
+          "day": "Sabtu",
+          "day_offset": -42,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 93 menit",
+          "duration_minutes": 93,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 14.3,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 93 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 14.3 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W11-D1",
+          "week": 11,
+          "day": "Selasa",
+          "day_offset": -39,
+          "blueprint_code": "AR",
+          "objective": "Latihan ambang berulang 6 x 2 menit",
+          "duration_minutes": 65,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Ambang",
+          "source_example_distance_km": 9.9,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "30 menit lari mudah.",
+            "latihan_inti": "Lakukan 6 repetisi 2 menit pada usaha ambang; setiap repetisi diikuti 1 menit 30 detik jogging mudah.",
+            "pendinginan": "13.5 menit lari mudah.",
+            "tips": "Usaha ambang nyaman tetapi berat dan masih memungkinkan kalimat pendek; jaga usaha serupa tiap repetisi. Jika napas terlalu berat atau belum pulih, lakukan seluruh sesi dengan mudah untuk durasi total yang sama."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W11-D2",
+          "week": 11,
+          "day": "Sabtu",
+          "day_offset": -35,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 79 menit",
+          "duration_minutes": 79,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 12.1,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 79 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 12.1 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W12-D1",
+          "week": 12,
+          "day": "Selasa",
+          "day_offset": -32,
+          "blueprint_code": "FC",
+          "objective": "Fartlek cepat 8 x 1 menit",
+          "duration_minutes": 63,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Fartlek cepat",
+          "source_example_distance_km": 9.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "29 menit lari mudah.",
+            "latihan_inti": "Lakukan 8 repetisi 1 menit brisk yang kuat tetapi terkendali; setiap repetisi diikuti 1 menit 30 detik lari mudah.",
+            "pendinginan": "13.5 menit lari mudah.",
+            "tips": "Brisk bukan sprint. Kembalikan usaha ke mudah pada tiap pemulihan; bila terlalu berat, lakukan seluruh sesi dengan mudah."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W12-D2",
+          "week": 12,
+          "day": "Sabtu",
+          "day_offset": -28,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 93 menit",
+          "duration_minutes": 93,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 14.3,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 93 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 14.3 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W13-D1",
+          "week": 13,
+          "day": "Selasa",
+          "day_offset": -25,
+          "blueprint_code": "AR",
+          "objective": "Latihan ambang berulang 3 x 4 menit",
+          "duration_minutes": 64,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Ambang",
+          "source_example_distance_km": 9.9,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "35 menit lari mudah.",
+            "latihan_inti": "Lakukan 3 repetisi 4 menit pada usaha ambang; setiap repetisi diikuti 1 menit jogging mudah.",
+            "pendinginan": "14 menit lari mudah.",
+            "tips": "Usaha ambang nyaman tetapi berat dan masih memungkinkan kalimat pendek; jaga usaha serupa tiap repetisi. Jika napas terlalu berat atau belum pulih, lakukan seluruh sesi dengan mudah untuk durasi total yang sama."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W13-D2",
+          "week": 13,
+          "day": "Sabtu",
+          "day_offset": -21,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 79 menit",
+          "duration_minutes": 79,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 12.1,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 79 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 12.1 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W14-D1",
+          "week": 14,
+          "day": "Selasa",
+          "day_offset": -18,
+          "blueprint_code": "FC",
+          "objective": "Fartlek cepat 8 x 1 menit",
+          "duration_minutes": 63,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Fartlek cepat",
+          "source_example_distance_km": 9.5,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "29 menit lari mudah.",
+            "latihan_inti": "Lakukan 8 repetisi 1 menit brisk yang kuat tetapi terkendali; setiap repetisi diikuti 1 menit 30 detik lari mudah.",
+            "pendinginan": "13.5 menit lari mudah.",
+            "tips": "Brisk bukan sprint. Kembalikan usaha ke mudah pada tiap pemulihan; bila terlalu berat, lakukan seluruh sesi dengan mudah."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W14-D2",
+          "week": 14,
+          "day": "Sabtu",
+          "day_offset": -14,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 93 menit",
+          "duration_minutes": 93,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 14.3,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 93 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 14.3 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W15-D1",
+          "week": 15,
+          "day": "Selasa",
+          "day_offset": -11,
+          "blueprint_code": "FC",
+          "objective": "Fartlek cepat 6 x 1 menit",
+          "duration_minutes": 52,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Fartlek cepat",
+          "source_example_distance_km": 8.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "23 menit lari mudah.",
+            "latihan_inti": "Lakukan 6 repetisi 1 menit brisk yang kuat tetapi terkendali; setiap repetisi diikuti 1 menit 30 detik lari mudah.",
+            "pendinginan": "13.5 menit lari mudah.",
+            "tips": "Brisk bukan sprint. Kembalikan usaha ke mudah pada tiap pemulihan; bila terlalu berat, lakukan seluruh sesi dengan mudah."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W15-D2",
+          "week": 15,
+          "day": "Sabtu",
+          "day_offset": -7,
+          "blueprint_code": "LP",
+          "objective": "Lari panjang mudah 57 menit",
+          "duration_minutes": 57,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah",
+          "source_example_distance_km": 8.9,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Lari panjang mudah selama 57 menit dengan usaha percakapan; mulai dan akhiri dengan sangat ringan. Contoh volume sumber 8.9 km.",
+            "pendinginan": null,
+            "tips": "Fokus pada durasi dan usaha mudah. Jangan memindahkan sesi yang terlewat atau menambah jarak untuk mengejar ketertinggalan."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W16-D1",
+          "week": 16,
+          "day": "Selasa",
+          "day_offset": -4,
+          "blueprint_code": "PS",
+          "objective": "Lari mudah dengan pickup singkat",
+          "duration_minutes": 39,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + pickup",
+          "source_example_distance_km": 5.9,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": "17 menit lari mudah.",
+            "latihan_inti": "Lakukan 4 repetisi 1 menit pickup terkendali; setiap repetisi diikuti 2 menit lari mudah.",
+            "pendinginan": "10 menit lari mudah.",
+            "tips": "Pickup lebih singkat daripada latihan ambang dan bukan sprint. Jangan mengejar target waktu pengguna."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W16-D2",
+          "week": 16,
+          "day": "Jumat",
+          "day_offset": -1,
+          "blueprint_code": "SH",
+          "objective": "Shakeout mudah sebelum lomba",
+          "duration_minutes": 20,
+          "duration_status": "angka_sumber_durasi_tetap_adaptasi_internal",
+          "intensity": "Mudah + strides",
+          "source_example_distance_km": 3.0,
+          "is_race": false,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Shakeout: lari sangat mudah selama 20 menit dan akhiri dengan beberapa strides pendek sekitar 100 m yang rileks. Contoh volume sumber 3.0 km.",
+            "pendinginan": null,
+            "tips": "Jangan menjadikan shakeout sebagai uji kebugaran atau menambah sesi berat."
+          }
+        },
+        {
+          "id": "RUN-21K-16W-2D-W16-D3",
+          "week": 16,
+          "day": "Sabtu",
+          "day_offset": 0,
+          "blueprint_code": "UJI",
+          "objective": "Sesi uji atau lomba",
+          "duration_minutes": null,
+          "duration_status": "tidak_tersedia_di_sumber",
+          "intensity": "Uji/lomba",
+          "source_example_distance_km": 21.1,
+          "is_race": true,
+          "instructions": {
+            "pemanasan": null,
+            "latihan_inti": "Selesaikan half marathon 21,1 km sebagai sesi uji atau lomba secara terkendali. Durasi sesi belum dapat ditetapkan.",
+            "pendinginan": null,
+            "tips": "Mulai dengan usaha terkendali; jangan mengikuti pelari yang terlalu cepat di awal. Jangan memakai target_waktu untuk menghitung pace atau zona; rencana ini tidak menjamin waktu atau kesiapan lomba."
+          },
+          "duration_blocker": "Durasi sesi lomba tidak tersedia di sumber; kolom sesi_latihan.durasi_menit NOT NULL sehingga sesi belum dapat dipersistensi."
+        }
+      ],
+      "references": [
+        {
+          "source_id": "S8",
+          "role": "struktur_jadwal_dan_prasyarat_sumber"
+        },
+        {
+          "source_id": "S1",
+          "role": "konteks_periodisasi_dan_beban_frekuensi_2_hari"
+        },
+        {
+          "source_id": "S3",
+          "role": "batas_bukti_paramater_dan_cedera"
+        },
+        {
+          "source_id": "S4",
+          "role": "pemantauan_beban_persepsi"
+        }
+      ],
+      "review_status": "DRAFT",
+      "review": {
+        "professional_validation": "belum_ada",
+        "po_template_approval": "belum_ada",
+        "activation_ready": false,
+        "activation_blockers": [
+          "Durasi sesi lomba belum dapat ditetapkan; kolom durasi_menit NOT NULL.",
+          "Angka durasi sesi berasal dari waktu pelari contoh dan penggunaan durasi tetap adalah adaptasi internal yang belum disetujui.",
+          "Status konten baru DRAFT; belum ada review profesional dan persetujuan template oleh PO."
+        ]
+      },
+      "notes": [
+        "Tanggal sumber: Selasa dan Sabtu; pekan lomba menambah shakeout Jumat.",
+        "Sesuai halaman sumber, lari panjang hanya tumbuh hingga 14,3 km dan bagian akhir half marathon diperkirakan lebih berat daripada rencana 3 hari.",
+        "Minggu 5 dan 9 adalah pekan ringan.",
+        "Sumber menyatakan frekuensi dua hari; katalog menghitung tiga hari tersedia karena shakeout pekan lomba tetap dijadwalkan dan belum ada field sesi opsional.",
+        "Durasi lomba tidak tersedia di sumber."
+      ]
+    }
+  ]
+}

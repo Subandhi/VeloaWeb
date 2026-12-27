@@ -1,0 +1,205 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views';
+
+/* ------------------------------------------------------------------
+   Font Veloa: Outfit (judul) & Inter (isi), dilayani dari public/fonts
+   ------------------------------------------------------------------ */
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/outfit-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/outfit-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/outfit-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Outfit';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/outfit-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/inter-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/inter-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/inter-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/inter-700-normal.woff2') format('woff2');
+}
+
+@theme {
+    /* Tipografi */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-heading: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+
+    /* Warna teks */
+    --color-ink: #121d26;
+    --color-body: #444653;
+    /* muted dinaikkan dari #757684 agar lolos kontras AA di surface #F7F9FF */
+    --color-muted: #6b6c7a;
+    --color-on-dark: #dde1ff;
+
+    /* Biru utama Veloa */
+    --color-primary: #0051d5;
+    --color-primary-deep: #00288e;
+    --color-primary-bright: #316bf3;
+    --color-primary-100: #dbe1ff;
+    --color-primary-200: #a8b8ff;
+
+    /* Permukaan & netral */
+    --color-surface: #f7f9ff;
+    --color-tint: #edf4ff;
+    --color-tint-2: #e4effd;
+    --color-tint-3: #dfe9f7;
+    --color-line: #d9e3f1;
+    --color-outline: #c4c5d5;
+
+    /* Aksen lime */
+    --color-lime: #b2f746;
+    --color-lime-dark: #98da27;
+    --color-lime-deep: #365300;
+    --color-on-lime: #243a00;
+    --color-on-lime-strong: #121f00;
+
+    /* Status */
+    --color-danger: #ba1a1a;
+
+    /* Bayangan */
+    --shadow-xs: 0 1px 2px 0 rgb(16 24 40 / 0.06), 0 1px 3px 0 rgb(16 24 40 / 0.04);
+    --shadow-card: 0 2px 4px -1px rgb(16 24 40 / 0.08), 0 8px 20px -4px rgb(16 24 40 / 0.1);
+    --shadow-raised: 0 4px 8px -2px rgb(16 24 40 / 0.12), 0 12px 24px -6px rgb(16 24 40 / 0.12);
+    --shadow-pop: 0 8px 16px -4px rgb(16 24 40 / 0.14), 0 20px 32px -8px rgb(16 24 40 / 0.14);
+
+    /* Radius */
+    --radius-card: 16px;
+    --radius-card-lg: 24px;
+    --radius-btn: 12px;
+}
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--color-surface);
+        color: var(--color-ink);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-heading);
+        letter-spacing: -0.01em;
+    }
+
+    .label-caps {
+        font-size: 12px;
+        line-height: 16px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .numeric {
+        font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+
+/* ------------------------------------------------------------------
+   Header Landing Page
+   Transparan di atas hero, memutih setelah halaman digulir.
+   Ditulis sebagai CSS biasa karena statusnya bergantung atribut
+   data-scrolled pada elemen header, bukan pada tiap tautan.
+   ------------------------------------------------------------------ */
+.header-logo {
+    transition: opacity 200ms ease;
+}
+
+.header-logo--dark {
+    opacity: 0;
+}
+
+.site-header[data-scrolled='true'] {
+    border-bottom-color: var(--color-line);
+    background-color: rgb(255 255 255 / 0.95);
+    backdrop-filter: blur(20px);
+}
+
+.site-header[data-scrolled='true'] .header-logo--light {
+    opacity: 0;
+}
+
+.site-header[data-scrolled='true'] .header-logo--dark {
+    opacity: 1;
+}
+
+.site-header[data-scrolled='true'] .nav-link {
+    color: var(--color-body);
+}
+
+.site-header[data-scrolled='true'] .nav-link:hover {
+    background-color: var(--color-tint);
+    color: var(--color-primary-deep);
+}
+
+.site-header[data-scrolled='true'] .nav-icon {
+    color: var(--color-ink);
+}
+
+.site-header[data-scrolled='true'] .nav-icon:hover {
+    background-color: var(--color-tint);
+}
